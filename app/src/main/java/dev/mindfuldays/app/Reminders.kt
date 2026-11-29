@@ -15,6 +15,7 @@ class Preferences(context: Context) {
 }
 class Reminders : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action !in setOf("dev.mindfuldays.REMIND", Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED)) return
         val kind = intent.getIntExtra("kind", -1)
         if (kind in 0..1 && Preferences(context).read(kind).enabled && allowed(context)) {
             val manager = context.getSystemService(NotificationManager::class.java)
@@ -36,7 +37,7 @@ class Reminders : BroadcastReceiver() {
             (Build.VERSION.SDK_INT < 33 || c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
         fun schedule(c: Context, kind: Int) {
             val alarm = c.getSystemService(AlarmManager::class.java)
-            val pi = PendingIntent.getBroadcast(c, kind, Intent(c, Reminders::class.java).putExtra("kind", kind), flags)
+            val pi = PendingIntent.getBroadcast(c, kind, Intent(c, Reminders::class.java).setAction("dev.mindfuldays.REMIND").putExtra("kind", kind), flags)
             alarm.cancel(pi)
             val pref = Preferences(c).read(kind)
             if (!pref.enabled) return
@@ -49,3 +50,4 @@ class Reminders : BroadcastReceiver() {
         }
     }
 }
+
