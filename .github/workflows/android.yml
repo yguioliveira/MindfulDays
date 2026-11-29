@@ -19,7 +19,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: python3 scripts/check_secrets.py && python3 -m unittest discover -s backend -v
-      - run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
+      - name: Install Android SDK components
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.0' 'build-tools;36.0.0'
       - run: ./gradlew assembleDebug testDebugUnitTest lintDebug --max-workers=2
       - run: python3 scripts/check_apk.py app/build/outputs/apk/debug/app-debug.apk
       - name: Enable KVM on the ephemeral runner
@@ -35,4 +38,5 @@ jobs:
           name: MindfulDays-demo
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
 
