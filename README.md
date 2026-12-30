@@ -1,10 +1,29 @@
+<p align="center">
+  <img src="docs/assets/banner.webp" width="100%" alt="MindfulDays, app Android em Kotlin e Jetpack Compose, a partir do workshop de Angélica Oliveira no DevFest Campinas 2026. Telas da atitude do dia e do timer.">
+</p>
+
 # MindfulDays
 
-Uma prática curta para fazer no intervalo do dia. O MindfulDays apresenta uma das nove atitudes de mindfulness de Jon Kabat-Zinn, oferece uma pergunta ou observação para levar consigo e abre uma sessão de meditação de dez minutos. A demonstração funciona desde a primeira abertura, inclusive offline.
+Uma prática curta para fazer no intervalo do dia. O MindfulDays apresenta uma das nove atitudes de mindfulness de Jon Kabat-Zinn, oferece uma pergunta ou observação para levar consigo e abre uma sessão de meditação de dez minutos. Funciona desde a primeira abertura, inclusive offline.
+
+**[Baixar o APK de demonstração](https://github.com/yguioliveira/MindfulDays/releases)** · [Origem e contribuição](#origem-e-contribuição) · [Arquitetura](#arquitetura) · [Qualidade](#qualidade)
 
 | Atitude do dia | Meditação | Lembretes |
 | --- | --- | --- |
 | ![Atitude do dia no emulador](docs/screenshots/home-light.png) | ![Timer de dez minutos](docs/screenshots/timer-light.png) | ![Preferências de lembretes](docs/screenshots/settings-light.png) |
+
+## Origem e contribuição
+
+Este app **não é uma criação original minha**: foi desenvolvido a partir do workshop de **Angélica Oliveira no DevFest Campinas 2026**. O trabalho neste repositório foi transformar o material em um app compilado e testado, com auxílio de agentes de programação.
+
+| Vem do workshop | Acrescentado nesta implementação |
+| --- | --- |
+| Conceito do app e as três telas | Textos locais em três idiomas |
+| Tokens visuais | Identificação da origem de cada reflexão |
+| Rotação das nove atitudes | Backend intermediário para o Gemini |
+| Proposta de testes com Robot Pattern | Captura dos estados de falha e validação no emulador |
+
+O material declara licença MIT nos READMEs ([material original no commit ae7e0e1](https://github.com/angelica-oliv/mindfuldays-workshop/tree/ae7e0e19ebc883ccc089e62ea9d6b6357dd61a7a)). O formulário específico do evento foi omitido. As imagens desta página foram capturadas do aplicativo.
 
 ## Experiência
 
@@ -21,7 +40,7 @@ adb install -r MindfulDays-demo.apk
 adb shell am start -n dev.mindfuldays.app/.MainActivity
 ```
 
-Para desenvolver, abra a raiz do repositório no Android Studio. Use JDK 21, Android SDK Platform 37.0 e Build-Tools 36.0.0. Selecione o módulo `app` e um dispositivo. No notebook do workshop, `Abrir-MindfulDays.cmd` abre diretamente o projeto. O Wrapper baixa o Gradle e as dependências no primeiro build.
+Para desenvolver, abra a raiz do repositório no Android Studio. Use JDK 21, Android SDK Platform 37.0 e Build-Tools 36.0.0. Selecione o módulo `app` e um dispositivo. No Windows, `Abrir-MindfulDays.cmd` abre o projeto. O Wrapper baixa o Gradle e as dependências no primeiro build.
 
 ```sh
 ./gradlew assembleDebug
@@ -68,10 +87,6 @@ O [workflow Android](.github/workflows/android.yml) verifica o histórico Git, e
 
 A integração com o serviço Gemini real depende de uma chave e de acesso ao modelo do workshop. A suíte usa transporte controlado. O timer continua ao navegar entre telas, mas o processo pode ser encerrado pelo Android. O som respeita o volume de mídia. Lembretes são alarmes inexatos e podem atrasar sob economia de bateria. O APK de demonstração tem assinatura de depuração e não é uma distribuição da Play Store.
 
-## Origem e licença
+## Licença
 
-Implementação desenvolvida a partir do workshop de **Angélica Oliveira no DevFest Campinas 2026**, com auxílio de agentes de programação. O conceito, as três telas, os tokens visuais, a rotação das nove atitudes e a proposta de testes com Robot Pattern vêm do workshop. O material declara licença MIT nos READMEs. [Material original no commit ae7e0e1](https://github.com/angelica-oliv/mindfuldays-workshop/tree/ae7e0e19ebc883ccc089e62ea9d6b6357dd61a7a)
-
-Esta implementação acrescenta textos locais em três idiomas, identificação da origem da reflexão, backend intermediário, captura de estados de falha e validação no emulador. As imagens desta página foram capturadas do aplicativo. O formulário específico do evento foi omitido. [Licença MIT](LICENSE) · [Licença do Gradle Wrapper](gradle/LICENSE)
-
-**Descrição curta para portfólio** — Aplicativo Android de mindfulness em Kotlin e Jetpack Compose, com práticas diárias offline, timer de meditação, lembretes locais e integração opcional com Gemini por backend.
+[Licença MIT](LICENSE), com os créditos do workshop e desta implementação · [Licença do Gradle Wrapper](gradle/LICENSE)
